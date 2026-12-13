@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode
 from aiohttp import ClientError, ClientResponse, ClientResponseError
 from dacite import Config, DaciteError, from_dict
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from custom_components.inpost_air.models import StoredLockerPoint
 from custom_components.inpost_air.utils import haversine
@@ -86,7 +86,7 @@ class InPostApi:
     def __init__(self, hass: HomeAssistant) -> None:
         """Init class."""
         self.hass = hass
-        self.session = async_create_clientsession(hass)
+        self.session = async_get_clientsession(hass)
 
     async def _request(
         self,
@@ -208,7 +208,7 @@ class InPostApi:
         try:
             async with asyncio.timeout(30):
                 async with self.session.get(
-                    AIR_SENSORS_URL.format(locker_code=locker_code)
+                    AIR_SENSORS_URL.format(locker_code=quote(locker_code, safe=""))
                 ) as response:
                     if response.status == 404:
                         raise InPostAirApiClientSensorsMissingError(

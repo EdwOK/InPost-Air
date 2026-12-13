@@ -10,11 +10,11 @@
   "dependencies": [
     "recorder"
   ],
-  "documentation": "https://github.com/CyberDeer/InPost-Air",
+  "documentation": "https://github.com/EdwOK/InPost-Air",
   "homekit": {},
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/CyberDeer/InPost-Air/issues",
+  "issue_tracker": "https://github.com/EdwOK/InPost-Air/issues",
   "requirements": [
     "dacite==1.9.2"
   ],
