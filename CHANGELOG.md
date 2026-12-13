@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/EdwOK/InPost-Air/compare/v1.9.0...v1.9.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* encode locker code in air-sensors URL, reuse shared HA session, harden CI for fork ([44de2a2](https://github.com/EdwOK/InPost-Air/commit/44de2a2a48f299d2d417ee359dce09bc0d4ae359))
+
 # [1.9.0](https://github.com/CyberDeer/InPost-Air/compare/v1.8.5...v1.9.0) (2026-11-16)
 
 
